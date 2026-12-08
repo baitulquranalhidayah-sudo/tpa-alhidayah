@@ -28,12 +28,12 @@
       "slug": "pendaftaran-santri"
     },
     {
-      "judul": "Testing Penulisan berita",
-      "tanggal": "2026-12-08",
+      "judul": "Baitul quran akan mengummumkan kandidat yang naik ke Alquran",
+      "tanggal": "2026-12-09",
       "kategori": "Informasi",
-      "ringkasan": "ini adalah tes sementara",
-      "isi": "bahwa website sudah banyak pembaharuan",
-      "slug": "berita-tpa"
+      "gambar": "assets/img/berita/Tanda tangan Yani.jpeg",
+      "ringkasan": "Pengumuman siapa saja yang akan naik ke kanddidat Alquran",
+      "isi": "# Nama-nama yang naik al quran"
     }
   ]
 }
