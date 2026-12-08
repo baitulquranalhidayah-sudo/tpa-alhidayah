@@ -33,6 +33,9 @@ content:
             label: Ringkasan
             type: text
             required: true
+          - name: isi
+            label: Isi Berita
+            type: text
           - name: slug
             label: Link / Slug (opsional)
             type: string
