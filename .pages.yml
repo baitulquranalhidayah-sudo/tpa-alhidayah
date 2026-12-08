@@ -11,7 +11,8 @@ content:
     fields:
       - name: items
         label: Daftar Berita
-        type: list
+        type: object
+        list: true
         fields:
           - name: judul
             label: Judul Berita
