@@ -35,7 +35,7 @@ content:
             required: true
           - name: isi
             label: Isi Berita
-            type: text
+            type: rich-text
           - name: slug
             label: Link / Slug (opsional)
             type: string
