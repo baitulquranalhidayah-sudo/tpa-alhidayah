@@ -21,6 +21,7 @@
     "pembelajaran-tambahan": { title: "Pembelajaran Tambahan" },
     absensi: { title: "Cek Absensi" },
     progres: { title: "Cek Progres" },
+    perizinan: { title: "Perizinan" },
     live: { title: "Siaran Langsung" },
     pendaftaran: { title: "Pendaftaran" },
     kontak: { title: "Kontak" },
@@ -1112,7 +1113,7 @@
         : "Masukkan NIS santri, contoh: 01.";
     }
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       jalankan((input.value || "").trim(), false);
     });
@@ -1142,11 +1143,19 @@
   function bindPendaftaran() {
     const form = $("#form-daftar");
     if (!form) return;
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
 
       const get = (name) => (form.elements[name]?.value || "").trim();
+      const wajib = ["nama", "tanggal", "jenis", "keterangan", "wali"];
+      for (const field of wajib) {
+        if (!get(field)) {
+          form.elements[field]?.focus();
+          return;
+        }
+      }
+
       const pesan = [
         "*PENDAFTARAN SANTRI BARU*",
         SITE.nama,
@@ -1162,6 +1171,171 @@
         `Catatan         : ${get("catatan") || "-"}`,
         "",
         "Mohon informasi jadwal dan persyaratan pendaftaran. Terima kasih.",
+      ].join("\n");
+
+      bukaPilihanAdmin(pesan);
+    });
+  }
+
+  /* --------------------------------------------------------------------
+     Form perizinan -> PDF resmi + WhatsApp
+  -------------------------------------------------------------------- */
+  function muatLogoDataUrl() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth || 256;
+          canvas.height = img.naturalHeight || 256;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = "assets/img/logo/logo-mark.webp";
+    });
+  }
+
+  async function buatPdfIzin({ nama, tanggal, jenis, keterangan, wali }) {
+    const jspdfLib = window.jspdf;
+    if (!jspdfLib || !jspdfLib.jsPDF) return false;
+
+    const doc = new jspdfLib.jsPDF({ unit: "mm", format: "a4" });
+    const pageW = doc.internal.pageSize.getWidth();
+    const margin = 20;
+    let y = 22;
+
+    // Kop surat + logo
+    const logoData = await muatLogoDataUrl();
+    if (logoData) {
+      doc.addImage(logoData, "PNG", margin, 14, 18, 18);
+    }
+    const textCenterX = logoData ? (pageW + 14) / 2 : pageW / 2;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text((SITE.nama || "BAITUL QUR'AN AL-HIDAYAH").toUpperCase(), textCenterX, y, { align: "center" });
+    y += 6;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    const alamatKop = `${SITE.jenis || "Taman Pendidikan Al-Qur'an"} · ${SITE.alamat?.jalan || ""}, ${SITE.alamat?.kecamatan || ""}, ${SITE.alamat?.kabupaten || ""}`;
+    doc.text(alamatKop, textCenterX, y, { align: "center" });
+    y += 8;
+
+    doc.setLineWidth(0.7);
+    doc.line(margin, y, pageW - margin, y);
+    y += 1.2;
+    doc.setLineWidth(0.2);
+    doc.line(margin, y, pageW - margin, y);
+    y += 12;
+
+    // Judul surat
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(13);
+    const judul = "SURAT PEMBERITAHUAN IZIN SANTRI";
+    doc.text(judul, pageW / 2, y, { align: "center" });
+    const judulW = doc.getTextWidth(judul);
+    doc.line((pageW - judulW) / 2, y + 1.5, (pageW + judulW) / 2, y + 1.5);
+    y += 14;
+
+    // Isi surat
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.text("Assalamu'alaikum warahmatullahi wabarakatuh,", margin, y);
+    y += 8;
+
+    const pembuka = "Dengan hormat, melalui surat ini saya selaku orang tua/wali santri memberitahukan bahwa:";
+    const pembukaLines = doc.splitTextToSize(pembuka, pageW - margin * 2);
+    doc.text(pembukaLines, margin, y);
+    y += pembukaLines.length * 6 + 4;
+
+    const rows = [
+      ["Nama Santri", nama],
+      ["Tanggal Izin", tanggal],
+      ["Jenis Izin", jenis],
+      ["Keterangan", keterangan],
+    ];
+    for (const [label, val] of rows) {
+      doc.setFont("helvetica", "bold");
+      doc.text(label, margin + 4, y);
+      doc.text(":", margin + 40, y);
+      doc.setFont("helvetica", "normal");
+      const valLines = doc.splitTextToSize(val, pageW - margin * 2 - 44);
+      doc.text(valLines, margin + 44, y);
+      y += Math.max(7, valLines.length * 6 + 1);
+    }
+
+    y += 6;
+    const penutup = "Demikian surat izin ini saya sampaikan. Atas perhatian dan maklumnya, kami ucapkan terima kasih.";
+    const penutupLines = doc.splitTextToSize(penutup, pageW - margin * 2);
+    doc.text(penutupLines, margin, y);
+    y += penutupLines.length * 6 + 6;
+
+    doc.text("Wassalamu'alaikum warahmatullahi wabarakatuh.", margin, y);
+    y += 16;
+
+    // Tanda tangan wali
+    const ttdX = pageW - margin - 55;
+    doc.text(`Tanggal: ${tanggal}`, ttdX, y);
+    y += 6;
+    doc.text("Wali Santri,", ttdX, y);
+    y += 20;
+    doc.setFont("helvetica", "bold");
+    doc.text(wali, ttdX, y);
+
+    const safeNama = nama.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+    doc.save(`Surat_Izin_${safeNama || "Santri"}_${tanggal}.pdf`);
+    return true;
+  }
+
+  function bindPerizinan() {
+    const form = $("#form-izin");
+    if (!form) return;
+
+    const tanggalInput = form.elements["tanggal"];
+    if (tanggalInput && !tanggalInput.value) {
+      tanggalInput.value = new Date().toISOString().slice(0, 10);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const get = (name) => (form.elements[name]?.value || "").trim();
+      const wajib = ["nama", "tanggal", "jenis", "keterangan", "wali"];
+      for (const field of wajib) {
+        if (!get(field)) {
+          form.elements[field]?.focus();
+          return;
+        }
+      }
+
+      const data = {
+        nama: get("nama"),
+        tanggal: get("tanggal"),
+        jenis: get("jenis"),
+        keterangan: get("keterangan"),
+        wali: get("wali"),
+      };
+
+      await buatPdfIzin(data);
+
+      const pesan = [
+        "*PENGAJUAN IZIN SANTRI*",
+        SITE.nama,
+        "",
+        `Nama santri     : ${data.nama}`,
+        `Tanggal izin    : ${data.tanggal}`,
+        `Jenis izin      : ${data.jenis}`,
+        `Keterangan      : ${data.keterangan}`,
+        `Wali / pengirim : ${data.wali}`,
+        "",
+        "Surat izin resmi (PDF) terlampir. Mohon dicatat pada daftar kehadiran santri. Terima kasih.",
       ].join("\n");
 
       bukaPilihanAdmin(pesan);
@@ -1478,6 +1652,7 @@
     renderBerita();
     renderGaleri();
     bindPendaftaran();
+    bindPerizinan();
     bindLookup("form-absensi", "absensi");
     bindLookup("form-progres", "progres");
     bindTabelAbsensi();

@@ -1,0 +1,28 @@
+media:
+  input: assets/img/berita
+  output: /assets/img/berita
+
+content:
+  - name: berita
+    label: Berita
+    type: collection
+    path: berita
+    filename: "{primary}/index.html"
+    fields:
+      - name: title
+        label: Judul Berita
+        type: string
+        required: true
+      - name: date
+        label: Tanggal
+        type: date
+        required: true
+      - name: image
+        label: Gambar Utama
+        type: image
+      - name: summary
+        label: Ringkasan
+        type: text
+      - name: body
+        label: Isi Berita
+        type: rich-text
