@@ -1,0 +1,39 @@
+name: Build Halaman Berita
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/js/berita.json"
+      - "scripts/build-berita.js"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate halaman HTML berita
+        run: node scripts/build-berita.js
+
+      - name: Commit halaman berita jika ada perubahan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add berita/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: generate halaman berita dari berita.json"
+            git push
+          else
+            echo "Tidak ada perubahan halaman berita."
+          fi
