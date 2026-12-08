@@ -460,10 +460,9 @@
       .join("");
   }
 
-  function renderBerita() {
+  function renderBeritaList(list) {
     const wrap = $("#grid-berita");
     if (!wrap) return;
-    const list = DATA.berita || [];
     if (!list.length) {
       wrap.innerHTML = `<div class="card p-10 text-center text-brand-500">Belum ada berita. Silakan cek kembali nanti.</div>`;
       return;
@@ -493,6 +492,18 @@
       </a>`;
       })
       .join("");
+  }
+
+  function renderBerita() {
+    const base = DATA.berita || [];
+    renderBeritaList(base);
+    fetch("assets/js/berita.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const extra = Array.isArray(json?.items) ? json.items : [];
+        if (extra.length) renderBeritaList([...extra, ...base]);
+      })
+      .catch(() => {});
   }
 
   function renderGaleri() {

@@ -1,28 +1,37 @@
 media:
   input: assets/img/berita
-  output: /assets/img/berita
+  output: assets/img/berita
 
 content:
   - name: berita
-    label: Berita
-    type: collection
-    path: berita
-    filename: "{primary}/index.html"
+    label: Berita Website
+    type: file
+    path: assets/js/berita.json
+    format: json
     fields:
-      - name: title
-        label: Judul Berita
-        type: string
-        required: true
-      - name: date
-        label: Tanggal
-        type: date
-        required: true
-      - name: image
-        label: Gambar Utama
-        type: image
-      - name: summary
-        label: Ringkasan
-        type: text
-      - name: body
-        label: Isi Berita
-        type: rich-text
+      - name: items
+        label: Daftar Berita
+        type: list
+        fields:
+          - name: judul
+            label: Judul Berita
+            type: string
+            required: true
+          - name: tanggal
+            label: Tanggal
+            type: date
+            required: true
+          - name: kategori
+            label: Kategori
+            type: string
+            default: Informasi
+          - name: gambar
+            label: Gambar
+            type: image
+          - name: ringkasan
+            label: Ringkasan
+            type: text
+            required: true
+          - name: slug
+            label: Link / Slug (opsional)
+            type: string
