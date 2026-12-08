@@ -469,9 +469,7 @@
     }
     wrap.innerHTML = list
       .map((b) => {
-        const href = b.slug
-          ? `berita/?slug=${encodeURIComponent(b.slug)}`
-          : `berita/?judul=${encodeURIComponent(b.judul || "")}`;
+        const href = b.slug ? `berita/${encodeURIComponent(b.slug)}/` : "berita/";
         return `
       <a href="${esc(href)}" class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-soft">
         <div class="relative h-40 overflow-hidden bg-gradient-to-br from-brand-800 via-brand-700 to-brand-500">
@@ -488,7 +486,7 @@
         <div class="flex flex-1 flex-col p-6">
           <p class="text-xs text-brand-400"><i class="fa-regular fa-calendar mr-1.5"></i>${esc(tanggalPanjang(b.tanggal))}</p>
           <h3 class="mt-2 font-display text-xl font-semibold leading-snug text-brand-900">${esc(b.judul)}</h3>
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-brand-600">${esc(b.ringkas || b.ringkasan || "")}</p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-brand-600">${esc(b.ringkas)}</p>
           <span class="mt-4 self-start text-sm font-semibold text-brand-700 group-hover:text-brand-600">Baca selengkapnya <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></span>
         </div>
       </a>`;
@@ -504,68 +502,6 @@
       .then((json) => {
         const extra = Array.isArray(json?.items) ? json.items : [];
         if (extra.length) renderBeritaList([...extra, ...base]);
-      })
-      .catch(() => {});
-  }
-
-  function formatIsiBerita(text) {
-    if (!text) return "";
-    return text
-      .split(/\n{2,}/)
-      .map((block) => {
-        const trimmed = block.trim();
-        if (!trimmed) return "";
-        if (trimmed.startsWith("## ")) {
-          return `<h2 class="mt-8 mb-3 font-display text-2xl font-bold text-brand-900">${esc(trimmed.slice(3))}</h2>`;
-        }
-        const lines = trimmed.split("\n");
-        if (lines.every((l) => l.trim().startsWith("- "))) {
-          const items = lines
-            .map((l) => `<li>${esc(l.trim().slice(2))}</li>`)
-            .join("");
-          return `<ul class="my-4 list-disc space-y-2 pl-6 text-brand-700">${items}</ul>`;
-        }
-        return `<p class="my-4 leading-relaxed text-brand-700">${esc(trimmed).replace(/\n/g, "<br>")}</p>`;
-      })
-      .join("");
-  }
-
-  function renderBeritaDetail() {
-    const main = $("#artikel");
-    if (!main) return;
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug");
-    const judul = params.get("judul");
-    if (!slug && !judul) return;
-
-    fetch("assets/js/berita.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        const items = Array.isArray(json?.items) ? json.items : [];
-        const b = items.find((item) =>
-          slug ? item.slug === slug : item.judul === judul
-        );
-        if (!b) return;
-        document.title = `${b.judul} — Baitul Qur'an Al-Hidayah`;
-        main.innerHTML = `
-          <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-            <a href="berita/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-800">
-              <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke Daftar Berita
-            </a>
-            <div class="mt-6 flex flex-wrap items-center gap-3">
-              <span class="rounded-full bg-gold-500 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-900">${esc(b.kategori || "Informasi")}</span>
-              <span class="text-sm text-brand-400"><i class="fa-regular fa-calendar mr-1.5"></i>${esc(tanggalPanjang(b.tanggal))}</span>
-            </div>
-            <h1 class="mt-4 font-display text-3xl font-bold leading-tight text-brand-900 sm:text-4xl">${esc(b.judul)}</h1>
-            ${
-              b.gambar
-                ? `<figure class="mt-8 overflow-hidden rounded-2xl shadow-soft"><img src="${esc(b.gambar)}" alt="${esc(b.judul)}" class="w-full object-cover"></figure>`
-                : ""
-            }
-            <div class="mt-8 text-base">
-              ${formatIsiBerita(b.isi || b.ringkasan || b.ringkas || "")}
-            </div>
-          </article>`;
       })
       .catch(() => {});
   }
@@ -1725,7 +1661,6 @@
     renderJadwal();
     renderMateri();
     renderBerita();
-    renderBeritaDetail();
     renderGaleri();
     bindPendaftaran();
     bindPerizinan();
