@@ -437,6 +437,58 @@ window.SUMBER = (function () {
     return query ? "https://vdo.ninja/?" + query : "";
   }
 
+  /** Terima URL Twitch (channel atau video), hasilkan URL embed & URL asli. */
+  function urlTwitch(nilai) {
+    const s = String(nilai || "").trim();
+    if (!s) return null;
+
+    let u;
+    try {
+      if (/^https?:\/\//i.test(s)) u = new URL(s);
+      else if (/^(www\.|player\.)?twitch\.tv\//i.test(s)) u = new URL("https://" + s);
+      else return null;
+    } catch (err) {
+      return null;
+    }
+    if (!/^(www\.|player\.)?twitch\.tv$/i.test(u.hostname)) return null;
+
+    const parent = (typeof window !== "undefined" && window.location && window.location.hostname) || "localhost";
+    const param = new URLSearchParams();
+    param.set("parent", parent);
+    param.set("autoplay", "false");
+
+    let linkAsli = "";
+    if (/^player\.twitch\.tv$/i.test(u.hostname)) {
+      const ch = u.searchParams.get("channel");
+      const vid = u.searchParams.get("video");
+      if (ch && /^[a-z0-9_]{2,32}$/i.test(ch)) {
+        param.set("channel", ch);
+        linkAsli = "https://www.twitch.tv/" + ch;
+      } else if (vid && /^[a-z0-9]+$/i.test(vid)) {
+        param.set("video", vid);
+        linkAsli = "https://www.twitch.tv/videos/" + vid.replace(/^v/i, "");
+      } else {
+        return null;
+      }
+    } else {
+      const ruas = u.pathname.split("/").filter(Boolean);
+      if (ruas.length >= 2 && ruas[0].toLowerCase() === "videos" && /^\d+$/.test(ruas[1])) {
+        param.set("video", ruas[1]);
+        linkAsli = "https://www.twitch.tv/videos/" + ruas[1];
+      } else if (ruas.length >= 1 && /^[a-z0-9_]{2,32}$/i.test(ruas[0])) {
+        param.set("channel", ruas[0]);
+        linkAsli = "https://www.twitch.tv/" + ruas[0];
+      } else {
+        return null;
+      }
+    }
+
+    return {
+      embed: "https://player.twitch.tv/?" + param.toString(),
+      link: linkAsli,
+    };
+  }
+
   function barisLive(rows) {
     if (!rows || rows.length < 2) return [];
     const header = rows[0].map(kunci);
@@ -476,6 +528,33 @@ window.SUMBER = (function () {
       return {
         judul: r.judul || "Siaran langsung",
         link,
+        keterangan: r.keterangan || "",
+        tanggal: r.tanggal,
+        sumber: "sheets",
+        diperbarui: isoTanggal(new Date(data.waktu)),
+      };
+    }
+    return null;
+  }
+
+  /** Ambil siaran Twitch aktif dari tab Live. null = tidak ada siaran. */
+  async function liveTwitch(paksa) {
+    if (!aktif()) throw new Error("Sumber Google Sheets belum diaktifkan.");
+    const data = await muatTabel(TAB.live, paksa === true);
+    const siaran = barisLive(data.rows)
+      .filter((r) => !/^(tidak|no|n|0|false|nonaktif|non-aktif|mati)$/i.test(String(r.aktif || "").trim()))
+      .sort((a, b) => {
+        if (a.tanggal && b.tanggal && a.tanggal !== b.tanggal) return b.tanggal.localeCompare(a.tanggal);
+        return b._i - a._i;
+      });
+
+    for (const r of siaran) {
+      const tw = urlTwitch(r.link);
+      if (!tw) continue;
+      return {
+        judul: r.judul || "Siaran langsung Twitch",
+        embed: tw.embed,
+        link: tw.link,
         keterangan: r.keterangan || "",
         tanggal: r.tanggal,
         sumber: "sheets",
@@ -633,8 +712,10 @@ window.SUMBER = (function () {
     ambil,
     tabelAbsensi,
     live,
+    liveTwitch,
     hapusCache,
     _urlVdoNinja: urlVdoNinja,
+    _urlTwitch: urlTwitch,
     _parseCsv: parseCsv,
     _parseTanggal: parseTanggal,
     _keMatriks: keMatriks,

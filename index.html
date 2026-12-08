@@ -96,6 +96,7 @@
           <div id="dropdown-layanan" class="absolute right-0 top-full z-50 mt-2 hidden w-52 overflow-hidden rounded-xl border border-brand-100 bg-white py-1.5 shadow-card">
             <a href="#pengajar" data-route="pengajar" class="block px-4 py-2.5 text-sm text-brand-800 hover:bg-brand-50">Pengajar</a>
             <a href="#materi" data-route="materi" class="block px-4 py-2.5 text-sm text-brand-800 hover:bg-brand-50">Materi Belajar</a>
+            <a href="#pembelajaran-tambahan" data-route="pembelajaran-tambahan" class="block px-4 py-2.5 text-sm text-brand-800 hover:bg-brand-50">Pembelajaran Tambahan</a>
             <a href="#absensi" data-route="absensi" class="block px-4 py-2.5 text-sm text-brand-800 hover:bg-brand-50">Cek Absensi</a>
             <a href="#progres" data-route="progres" class="block px-4 py-2.5 text-sm text-brand-800 hover:bg-brand-50">Cek Progres</a>
             <a href="#live" data-route="live" class="block px-4 py-2.5 text-sm text-brand-800 hover:bg-brand-50">Siaran Langsung</a>
@@ -124,6 +125,7 @@
           <p class="mt-2 px-3 pt-2 text-[11px] font-semibold uppercase tracking-widest text-gold-400">Layanan</p>
           <a href="#pengajar" class="rounded-lg px-3 py-3 text-white/90 hover:bg-white/10">Pengajar</a>
           <a href="#materi" class="rounded-lg px-3 py-3 text-white/90 hover:bg-white/10">Materi Belajar</a>
+          <a href="#pembelajaran-tambahan" class="rounded-lg px-3 py-3 text-white/90 hover:bg-white/10">Pembelajaran Tambahan</a>
           <a href="#absensi" class="rounded-lg px-3 py-3 text-white/90 hover:bg-white/10">Cek Absensi</a>
           <a href="#progres" class="rounded-lg px-3 py-3 text-white/90 hover:bg-white/10">Cek Progres</a>
           <a href="#live" class="rounded-lg px-3 py-3 text-white/90 hover:bg-white/10">Siaran Langsung</a>
@@ -157,30 +159,48 @@
               <a href="#progres" class="btn-outline-light"><i class="fa-solid fa-chart-line text-xs"></i> Cek Progres Santri</a>
             </div>
 
-            <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
-              <div>
-                <dt class="text-[11px] uppercase tracking-wider text-brand-300">Program</dt>
-                <dd class="mt-1 font-display text-3xl font-semibold text-gold-300">4</dd>
-              </div>
-              <div>
-                <dt class="text-[11px] uppercase tracking-wider text-brand-300">Jilid Iqra</dt>
-                <dd class="mt-1 font-display text-3xl font-semibold text-gold-300">6</dd>
-              </div>
-              <div>
-                <dt class="text-[11px] uppercase tracking-wider text-brand-300">Surah Juz Amma</dt>
-                <dd class="mt-1 font-display text-3xl font-semibold text-gold-300">37</dd>
-              </div>
-            </dl>
           </div>
 
           <div class="relative mx-auto w-full max-w-sm">
             <div class="absolute inset-0 -rotate-6 rounded-[2rem] border border-gold-500/25"></div>
             <div class="absolute inset-0 rotate-3 rounded-[2rem] border border-white/10"></div>
-            <div class="relative rounded-[2rem] border border-white/15 bg-white/5 p-8 text-center backdrop-blur">
-              <img src="assets/img/logo/logo-full.webp" alt="Logo Baitul Qur'an Al-Hidayah" width="512" height="512" fetchpriority="high" decoding="async" class="mx-auto h-44 w-44 drop-shadow-2xl md:h-52 md:w-52">
-              <p class="mt-6 font-arabic text-2xl leading-relaxed text-gold-300" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p>
-              <p class="mt-1 text-sm text-brand-200">“Ya Tuhanku, tambahkanlah ilmu kepadaku.”</p>
-              <p class="mt-4 text-[11px] uppercase tracking-[.18em] text-brand-300">Desa Keluang · Kuaro · Paser</p>
+            <div id="hero-slider" class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-3 backdrop-blur">
+              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[1.4rem] bg-brand-950">
+                <figure data-hero-slide class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-700">
+                  <img src="assets/img/kegiatan/kegiatan-1.webp" alt="Kegiatan belajar mengaji dan Iqra" class="h-full w-full object-cover">
+                  <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent px-5 pb-10 pt-10 text-left">
+                    <p class="text-sm font-semibold text-gold-300">Belajar Mengaji &amp; Iqra</p>
+                    <p class="text-xs text-brand-200">Pembinaan baca tulis Al-Qur'an santri</p>
+                  </figcaption>
+                </figure>
+                <figure data-hero-slide class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+                  <img src="assets/img/kegiatan/kegiatan-2.webp" alt="Kegiatan setoran hafalan Juz Amma" class="h-full w-full object-cover" loading="lazy">
+                  <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent px-5 pb-10 pt-10 text-left">
+                    <p class="text-sm font-semibold text-gold-300">Setoran Hafalan Juz Amma</p>
+                    <p class="text-xs text-brand-200">Tasmi' dan muroja'ah harian bersama ustadz</p>
+                  </figcaption>
+                </figure>
+                <figure data-hero-slide class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+                  <img src="assets/img/kegiatan/kegiatan-4.webp" alt="Kegiatan santri bersama" class="h-full w-full object-cover" loading="lazy">
+                  <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent px-5 pb-10 pt-10 text-left">
+                    <p class="text-sm font-semibold text-gold-300">Kegiatan Santri Bersama</p>
+                    <p class="text-xs text-brand-200">Desa Keluang · Kuaro · Paser</p>
+                  </figcaption>
+                </figure>
+                <figure data-hero-slide class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+                  <img src="assets/img/kegiatan/IMG-20261208-WA0011.jpg" alt="Dokumentasi kegiatan santri TPA Al-Hidayah" class="h-full w-full object-cover" loading="lazy">
+                  <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent px-5 pb-10 pt-10 text-left">
+                    <p class="text-sm font-semibold text-gold-300">Kebersamaan Santri</p>
+                    <p class="text-xs text-brand-200">Dokumentasi kegiatan TPA Al-Hidayah</p>
+                  </figcaption>
+                </figure>
+                <div class="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2" aria-label="Pilih foto kegiatan">
+                  <button type="button" data-hero-dot="0" class="h-2 w-6 rounded-full bg-gold-400 transition-all" aria-label="Foto 1"></button>
+                  <button type="button" data-hero-dot="1" class="h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/70" aria-label="Foto 2"></button>
+                  <button type="button" data-hero-dot="2" class="h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/70" aria-label="Foto 3"></button>
+                  <button type="button" data-hero-dot="3" class="h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/70" aria-label="Foto 4"></button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -269,7 +289,7 @@
           <p class="eyebrow">Tentang Kami</p>
           <h1 class="h-section mt-2">Profil Baitul Qur'an Al-Hidayah</h1>
           <p class="mt-4 leading-relaxed text-brand-600">
-            Baitul Qur'an Al-Hidayah adalah taman pendidikan Al-Qur'an yang berkedudukan di Desa Keluang,
+            Baitul Qur'an Al-Hidayah adalah taman pendidikan Al-Qur'an yang berkedudukan di Desa Keluang Paser Jaya,
             Kecamatan Kuaro, Kabupaten Paser, Kalimantan Timur. Kami mendampingi santri untuk belajar
             membaca, memahami, dan menghafal Al-Qur'an secara bertahap, disertai pembinaan adab dan doa harian.
           </p>
@@ -279,7 +299,7 @@
           <div class="card p-7 lg:col-span-2">
             <h2 class="font-display text-2xl font-semibold text-brand-900">Visi</h2>
             <p class="mt-3 leading-relaxed text-brand-600">
-              Menjadi lembaga pendidikan Al-Qur'an yang membina generasi Qur'ani — lancar membaca,
+              Menjadi lembaga pendidikan Al-Qur'an yang membina generasi Qur'ani yang lancar membaca,
               kuat hafalan, dan berakhlak mulia dalam kehidupan sehari-hari.
             </p>
 
@@ -379,13 +399,13 @@
             <article class="card p-7">
               <div class="flex items-center gap-4">
                 <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-300"><i class="fa-solid fa-seedling"></i></span>
-                <div><h2 class="font-display text-xl font-semibold text-brand-900">Adab & Doa Harian</h2><p class="text-xs uppercase tracking-wider text-gold-700">Pembinaan</p></div>
+                <div><h2 class="font-display text-xl font-semibold text-brand-900">Fiqih, Adab & Doa</h2><p class="text-xs uppercase tracking-wider text-gold-700">Pembinaan</p></div>
               </div>
-              <p class="mt-4 text-sm leading-relaxed text-brand-600">Pembiasaan adab sehari-hari, hafalan doa, dan praktik ibadah sederhana bersama santri.</p>
+              <p class="mt-4 text-sm leading-relaxed text-brand-600">Baitul Qur'an Al-Hidayah tidak hanya mengajarkan ilmu Al-Qur'an, tetapi juga membina santri dalam ilmu fiqih dasar, hafalan doa-doa, adab sehari-hari, dan materi keislaman lainnya.</p>
               <ul class="mt-4 space-y-2 text-sm text-brand-600">
-                <li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] mt-2 text-gold-600"></i>Doa harian</li>
-                <li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] mt-2 text-gold-600"></i>Praktik wudu dan salat</li>
-                <li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] mt-2 text-gold-600"></i>Adab kepada guru dan orang tua</li>
+                <li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] mt-2 text-gold-600"></i>Fiqih dasar, praktik wudu, dan salat</li>
+                <li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] mt-2 text-gold-600"></i>Hafalan doa-doa harian & zikir</li>
+                <li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] mt-2 text-gold-600"></i>Pembinaan adab kepada guru, orang tua, dan sesama</li>
               </ul>
             </article>
           </div>
@@ -401,13 +421,18 @@
     <!-- ================= PENGAJAR ================= -->
     <section id="pengajar" class="page-section" aria-label="Pengajar">
       <div class="container-bq py-14 md:py-20">
-        <div class="max-w-2xl">
-          <p class="eyebrow">Pengajar</p>
-          <h1 class="h-section mt-2">Tenaga Pendidik</h1>
-          <p class="mt-4 leading-relaxed text-brand-600">Pembelajaran dibimbing langsung oleh pengajar yang mendampingi santri secara rutin.</p>
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-gold-300/70 bg-gold-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[.16em] text-gold-700">
+            <i class="fa-solid fa-chalkboard-user"></i> Pengajar
+          </span>
+          <h1 class="h-section mt-3">Tenaga Pendidik</h1>
+          <p class="mt-4 leading-relaxed text-brand-600">Pembelajaran dibimbing langsung oleh pengajar yang mendampingi santri secara rutin, sabar, dan terarah.</p>
         </div>
-        <div id="grid-pengajar" class="mt-10 grid gap-6 sm:grid-cols-2 lg:max-w-3xl"></div>
-        <p class="mt-6 text-sm text-brand-500"><i class="fa-solid fa-circle-info mr-1.5 text-gold-600"></i>Ingin bergabung sebagai pengajar? Hubungi admin melalui WhatsApp.</p>
+        <div id="grid-pengajar" class="mx-auto mt-12 grid max-w-4xl gap-8 sm:grid-cols-2"></div>
+        <div class="mx-auto mt-10 flex max-w-2xl flex-col items-center justify-between gap-4 rounded-2xl border border-brand-200/80 bg-brand-50/70 px-6 py-4 text-center sm:flex-row sm:text-left">
+          <p class="text-sm text-brand-700"><i class="fa-solid fa-circle-info mr-2 text-gold-600"></i>Ingin bergabung sebagai pengajar di TPA Al-Hidayah?</p>
+          <a href="#kontak" data-route="kontak" class="shrink-0 rounded-lg bg-brand-800 px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-900">Hubungi Admin</a>
+        </div>
       </div>
     </section>
 
@@ -454,13 +479,27 @@
           <p class="mt-4 leading-relaxed text-brand-600">Foto kegiatan belajar, setoran hafalan, dan acara santri.</p>
         </div>
 
-        <div id="galeri-kosong" class="mt-10 rounded-2xl border border-dashed border-brand-200 bg-white px-6 py-16 text-center">
-          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-2xl text-brand-400"><i class="fa-regular fa-images"></i></span>
-          <h2 class="mt-5 font-display text-xl font-semibold text-brand-900">Galeri segera hadir</h2>
-          <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-brand-500">
-            Dokumentasi foto kegiatan sedang disiapkan. Sementara itu, Anda dapat melihat aktivitas terbaru melalui WhatsApp admin.
-          </p>
-          <a data-pilih-admin href="#" class="btn-ghost mt-6"><i class="fa-brands fa-whatsapp text-emerald-600"></i> Hubungi Admin</a>
+        <div class="mt-10 overflow-hidden rounded-2xl border border-brand-200/80 bg-white shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-brand-100 bg-brand-50/70 px-5 py-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-800 text-sm text-gold-300">
+                <i class="fa-brands fa-google-drive"></i>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-brand-900">Album Foto TPA Al-Hidayah</p>
+                <p class="text-[11px] text-brand-500">Terhubung langsung dengan Google Drive</p>
+              </div>
+            </div>
+            <a href="https://drive.google.com/drive/folders/1QpQAuD_zd-ND6Ti9mbVth6KGhnqpugne?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-900">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Buka di Google Drive
+            </a>
+          </div>
+          <iframe
+            src="https://drive.google.com/embeddedfolderview?id=1QpQAuD_zd-ND6Ti9mbVth6KGhnqpugne#grid"
+            title="Galeri Dokumentasi TPA Al-Hidayah"
+            class="h-[520px] w-full border-0 bg-white"
+            loading="lazy"
+          ></iframe>
         </div>
         <div id="grid-galeri" class="mt-10 hidden grid-cols-2 gap-4 md:grid-cols-3"></div>
       </div>
@@ -647,6 +686,57 @@
       </div>
     </section>
 
+    <!-- ================= PEMBELAJARAN TAMBAHAN ================= -->
+    <section id="pembelajaran-tambahan" class="page-section" aria-label="Pembelajaran tambahan">
+      <div class="relative overflow-hidden bg-brand-900 bg-cover bg-center py-14 text-white md:py-20" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80');">
+        <div class="absolute inset-0 bg-brand-900/80" aria-hidden="true"></div>
+        <div class="container-bq relative z-10">
+          <p class="text-xs font-semibold uppercase tracking-[.18em] text-gold-400">Layanan Khusus</p>
+          <h1 class="mt-2 font-display text-3xl font-bold md:text-4xl">Pembelajaran Tambahan (Les)</h1>
+          <p class="mt-4 max-w-2xl leading-relaxed text-brand-200">Program les pendampingan belajar di luar jam mengaji utama, dibimbing langsung oleh pengajar <strong class="text-white">Kak Fatimah</strong>.</p>
+        </div>
+      </div>
+
+      <div class="py-14 md:py-16">
+        <div class="container-bq">
+          <div class="card mb-8 flex flex-wrap items-center justify-between gap-6 border-gold-200 bg-gold-50/60 p-6 md:p-8">
+            <div class="flex items-center gap-4">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-800 text-2xl text-gold-300"><i class="fa-solid fa-chalkboard-user"></i></span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-gold-700">Pengajar Pembimbing</p>
+                <h2 class="font-display text-xl font-bold text-brand-900">Kak Fatimah</h2>
+                <p class="mt-1 text-sm text-brand-600">Membimbing berbagai les tambahan untuk membantu santri lebih lancar di sekolah maupun pemahaman agama.</p>
+              </div>
+            </div>
+            <a data-pilih-admin href="#" class="btn-primary shrink-0"><i class="fa-brands fa-whatsapp"></i> Daftar / Tanya Admin</a>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <article class="card p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-300"><i class="fa-solid fa-book-open-reader"></i></span>
+              <h3 class="mt-4 font-display text-lg font-semibold text-brand-900">Les Membaca</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-600">Latihan membaca lancar dari pengenalan huruf, suku kata, hingga membaca kalimat dan cerita.</p>
+            </article>
+            <article class="card p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-300"><i class="fa-solid fa-pen-nib"></i></span>
+              <h3 class="mt-4 font-display text-lg font-semibold text-brand-900">Les Menulis</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-600">Pembinaan menulis rapi, menyalin kata dan kalimat, serta latihan dikte sederhana.</p>
+            </article>
+            <article class="card p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-300"><i class="fa-solid fa-hands-praying"></i></span>
+              <h3 class="mt-4 font-display text-lg font-semibold text-brand-900">Les Fiqh Wanita & Umum</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-600">Pendalaman fiqih wanita dan fiqih umum sehari-hari seperti bersuci, wudu, salat, serta adab dan hukum dasar ibadah.</p>
+            </article>
+            <article class="card p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-800 text-gold-300"><i class="fa-solid fa-calculator"></i></span>
+              <h3 class="mt-4 font-display text-lg font-semibold text-brand-900">Les Matematika</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-600">Latihan berhitung dasar, penjumlahan, pengurangan, perkalian, pembagian, dan soal cerita.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= LIVE ================= -->
     <section id="live" class="page-section" aria-label="Siaran langsung">
       <div class="bg-brand-900 py-14 text-white md:py-20">
@@ -661,11 +751,21 @@
           <div class="mt-8 flex flex-wrap items-start gap-4 rounded-2xl border border-gold-200 bg-gold-50 px-6 py-5">
             <span class="mt-0.5 text-lg text-gold-600"><i class="fa-solid fa-circle-info"></i></span>
             <p class="flex-1 text-sm leading-relaxed text-brand-700">
-              Mohon maaf, siaran langsung melalui akun YouTube Baitul Qur'an Al-Hidayah sedang mengalami kendala teknis. Sebagai alternatif, untuk sementara kami menggunakan <strong class="font-semibold text-brand-900">vdo.ninja</strong>. Pemutar di bawah menampilkan siaran secara <strong class="font-semibold text-brand-900">langsung (realtime)</strong> dari ruang siaran kami. <a href="berita/siaran-langsung-vdo-ninja/" class="font-semibold text-brand-900 underline">Baca pengumuman lengkap</a>.
+              Mohon maaf, siaran langsung melalui akun YouTube Baitul Qur'an Al-Hidayah sedang mengalami kendala teknis. Sebagai alternatif, untuk sementara kami menggunakan <strong class="font-semibold text-brand-900">vdo.ninja</strong> dan <strong class="font-semibold text-brand-900">Twitch</strong>. Pemutar di bawah menampilkan siaran secara <strong class="font-semibold text-brand-900">langsung (realtime)</strong> dari ruang siaran kami. <a href="berita/siaran-langsung-vdo-ninja/" class="font-semibold text-brand-900 underline">Baca pengumuman lengkap</a>.
             </p>
           </div>
 
-          <div id="live-vdo" class="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr]">
+          <!-- Pilihan platform siaran: vdo.ninja & Twitch -->
+          <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Pilih platform siaran langsung">
+            <button type="button" id="tab-live-vdo" role="tab" aria-selected="true" aria-controls="live-vdo" data-live-tab="vdo" class="rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-brand-950 transition">
+              <i class="fa-solid fa-video mr-1.5"></i> vdo.ninja
+            </button>
+            <button type="button" id="tab-live-twitch" role="tab" aria-selected="false" aria-controls="live-twitch" data-live-tab="twitch" class="rounded-full border border-white/20 bg-white/5 px-5 py-2 text-sm font-semibold text-brand-100 transition hover:bg-white/10">
+              <i class="fa-brands fa-twitch mr-1.5"></i> Twitch
+            </button>
+          </div>
+
+          <div id="live-vdo" role="tabpanel" aria-labelledby="tab-live-vdo" class="mt-6 grid gap-6 md:grid-cols-[1.4fr_1fr]">
             <div>
               <div id="vdo-penonton" class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-brand-950">
                 <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
@@ -692,6 +792,39 @@
               <div class="mt-5 space-y-3 text-sm">
                 <p class="flex items-center gap-3"><i class="fa-solid fa-wifi w-4 text-gold-400"></i>Gunakan koneksi internet yang stabil</p>
                 <p class="flex items-center gap-3"><i class="fa-solid fa-headphones w-4 text-gold-400"></i>Siapkan headset agar suara jelas</p>
+                <p class="flex items-center gap-3"><i class="fa-solid fa-comments w-4 text-gold-400"></i><a data-pilih-admin href="#" class="underline">Sampaikan pertanyaan lewat admin</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Siaran langsung Twitch -->
+          <div id="live-twitch" role="tabpanel" aria-labelledby="tab-live-twitch" class="mt-6 hidden grid gap-6 md:grid-cols-[1.4fr_1fr]">
+            <div>
+              <div id="twitch-penonton" class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-brand-950">
+                <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                  <i class="fa-solid fa-circle-notch fa-spin text-2xl text-gold-400"></i>
+                  <p class="text-sm text-brand-200">Memuat jadwal siaran Twitch…</p>
+                </div>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <span id="twitch-badge" class="hidden flex items-center gap-2 rounded-full bg-purple-600 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
+                  <span class="h-1.5 w-1.5 rounded-full bg-white"></span> LIVE · Twitch
+                </span>
+                <a id="twitch-buka" href="#" target="_blank" rel="noopener" class="btn-gold hidden"><i class="fa-brands fa-twitch"></i> Buka di Twitch</a>
+                <button id="twitch-refresh" type="button" class="btn-outline-light"><i class="fa-solid fa-rotate"></i> Perbarui</button>
+              </div>
+              <div id="twitch-info" class="mt-4 hidden rounded-xl border border-white/10 bg-white/5 p-4">
+                <p id="twitch-judul" class="font-semibold text-gold-300"></p>
+                <p id="twitch-keterangan" class="mt-1 text-sm text-brand-200"></p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="font-semibold text-gold-300">Menonton siaran Twitch</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-200">Tautan siaran Twitch diambil otomatis dari spreadsheet admin (tab Live), jadi pemutar di atas selalu mengikuti channel yang sedang aktif.</p>
+              <p class="mt-3 text-sm leading-relaxed text-brand-200">Klik tombol putar pada pemutar di samping untuk menonton langsung di website, atau gunakan ikon layar penuh untuk memperbesar tampilan.</p>
+              <div class="mt-5 space-y-3 text-sm">
+                <p class="flex items-center gap-3"><i class="fa-solid fa-expand w-4 text-gold-400"></i>Bisa diperbesar (layar penuh) langsung di pemutar</p>
+                <p class="flex items-center gap-3"><i class="fa-solid fa-wifi w-4 text-gold-400"></i>Gunakan koneksi internet yang stabil</p>
                 <p class="flex items-center gap-3"><i class="fa-solid fa-comments w-4 text-gold-400"></i><a data-pilih-admin href="#" class="underline">Sampaikan pertanyaan lewat admin</a></p>
               </div>
             </div>
@@ -939,7 +1072,6 @@
         <p class="mt-5 max-w-md text-sm leading-relaxed">
           Membina generasi Qur'ani melalui pembelajaran membaca, memahami, dan menghafal Al-Qur'an.
         </p>
-        <p class="mt-4 max-w-sm font-arabic text-base leading-loose text-gold-400" dir="rtl">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p>
       </div>
 
       <div>

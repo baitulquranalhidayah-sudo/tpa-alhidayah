@@ -18,6 +18,7 @@
     galeri: { title: "Galeri" },
     berita: { title: "Berita" },
     materi: { title: "Materi" },
+    "pembelajaran-tambahan": { title: "Pembelajaran Tambahan" },
     absensi: { title: "Cek Absensi" },
     progres: { title: "Cek Progres" },
     live: { title: "Siaran Langsung" },
@@ -259,12 +260,21 @@
     const btn = $("#menu-btn");
     const panel = $("#mobile-panel");
     if (btn && panel) {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         const open = panel.classList.toggle("hidden");
         document.body.classList.toggle("overflow-hidden", !open);
         btn.setAttribute("aria-expanded", open ? "false" : "true");
       });
       $("#mobile-backdrop")?.addEventListener("click", closeMenus);
+      panel.addEventListener("click", (e) => {
+        if (e.target.closest("a")) closeMenus();
+      });
+      document.addEventListener("click", (e) => {
+        if (!panel.classList.contains("hidden") && !panel.contains(e.target) && !btn.contains(e.target)) {
+          closeMenus();
+        }
+      });
     }
 
     const ddBtn = $("#dropdown-btn");
@@ -299,20 +309,33 @@
     wrap.innerHTML = list
       .map(
         (p, i) => `
-      <article class="card overflow-hidden text-center transition hover:-translate-y-1 hover:shadow-soft">
-        <button type="button" data-pengajar="${i}" aria-label="Lihat biodata ${esc(p.nama)}" class="group relative block h-44 w-full bg-gradient-to-br from-brand-800 to-brand-600">
-          <div class="pattern-dots absolute inset-0 opacity-60"></div>
+      <article class="card group flex flex-col overflow-hidden border border-brand-100 bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-soft">
+        <button type="button" data-pengajar="${i}" aria-label="Lihat biodata ${esc(p.nama)}" class="relative block h-64 w-full overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-left">
+          <div class="pattern-dots absolute inset-0 opacity-40"></div>
           ${
             p.foto
-              ? `<img src="${esc(p.foto)}" alt="Foto ${esc(p.nama)}" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy">`
-              : `<span class="absolute inset-0 flex items-center justify-center font-display text-5xl text-gold-300/80">${esc(p.inisial || "")}</span>`
+              ? `<img src="${esc(p.foto)}" alt="Foto ${esc(p.nama)}" class="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" loading="lazy">`
+              : `<span class="absolute inset-0 flex items-center justify-center font-display text-6xl text-gold-300/80">${esc(p.inisial || "")}</span>`
           }
-          <span class="absolute inset-x-0 bottom-0 bg-brand-950/70 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"><i class="fa-solid fa-expand mr-1"></i>Lihat biodata</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-brand-950/15 to-transparent"></div>
+          <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-brand-950/75 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-300 backdrop-blur-sm">
+            <i class="fa-solid fa-award text-gold-400"></i> ${esc(p.peran || "Pengajar")}
+          </span>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <h3 class="font-display text-2xl font-bold leading-tight">${esc(p.nama)}</h3>
+            <p class="mt-1 flex items-center gap-1.5 text-xs font-medium text-gold-300">
+              <i class="fa-solid fa-book-open"></i> ${esc(p.bidang || "Pendampingan Santri")}
+            </p>
+          </div>
         </button>
-        <div class="p-6">
-          <h3 class="font-display text-xl font-semibold text-brand-900">${esc(p.nama)}</h3>
-          <p class="mt-1 text-sm font-medium text-gold-700">${esc(p.peran || "Pengajar")}</p>
-          <p class="mt-3 text-sm text-brand-600">${esc(p.bidang || "")}</p>
+        <div class="flex flex-1 flex-col justify-between p-5">
+          <p class="line-clamp-2 text-sm leading-relaxed text-brand-600">${esc((p.pendidikan || p.bidang || "Membimbing santri dengan penuh kesabaran dan keteladanan.").split("\n")[0])}</p>
+          <div class="mt-4 flex items-center justify-between border-t border-brand-100 pt-3.5">
+            <span class="text-xs font-medium text-brand-400">Profil Pengajar</span>
+            <button type="button" data-pengajar="${i}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 transition hover:text-gold-700">
+              Lihat Biodata <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          </div>
         </div>
       </article>`
       )
@@ -329,8 +352,15 @@
     if (!p) return;
 
     const foto = p.foto
-      ? `<img src="${esc(p.foto)}" alt="Foto ${esc(p.nama)}" class="mx-auto max-h-[42vh] w-auto rounded-xl object-contain">`
-      : `<div class="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-brand-800 font-display text-3xl text-gold-300">${esc(p.inisial || "")}</div>`;
+      ? `<img src="${esc(p.foto)}" alt="Foto ${esc(p.nama)}" class="h-28 w-28 rounded-2xl border-4 border-white object-cover object-top shadow-md sm:h-32 sm:w-32">`
+      : `<div class="flex h-28 w-28 items-center justify-center rounded-2xl border-4 border-white bg-brand-800 font-display text-3xl text-gold-300 shadow-md sm:h-32 sm:w-32">${esc(p.inisial || "")}</div>`;
+
+    const iconMap = {
+      Peran: "fa-award",
+      Bidang: "fa-book-open",
+      Pendidikan: "fa-graduation-cap",
+      Pengalaman: "fa-briefcase",
+    };
 
     const rincian = [
       ["Peran", p.peran],
@@ -340,24 +370,38 @@
     ]
       .filter(([, v]) => v && String(v).trim())
       .map(
-        ([label, nilai]) => `<div class="rounded-lg bg-brand-50/70 px-3 py-2">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-brand-400">${esc(label)}</p>
-          <p class="mt-0.5 whitespace-pre-line text-sm font-medium text-brand-800">${esc(nilai)}</p>
+        ([label, nilai]) => `<div class="rounded-xl border border-brand-100 bg-brand-50/60 px-3.5 py-2.5">
+          <p class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-400">
+            <i class="fa-solid ${iconMap[label] || "fa-circle-info"} text-gold-600"></i> ${esc(label)}
+          </p>
+          <p class="mt-1 whitespace-pre-line text-sm font-medium text-brand-800">${esc(nilai)}</p>
         </div>`
       )
       .join("");
 
     const bio = p.bio
       ? `<div class="mt-5 border-t border-brand-100 pt-4">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-400">Biodata</p>
-          <p class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-brand-600">${esc(p.bio)}</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-400">Tentang Pengajar</p>
+          <p class="mt-2 whitespace-pre-line border-l-2 border-gold-400 pl-3.5 text-sm leading-relaxed text-brand-600">${esc(p.bio)}</p>
         </div>`
       : `<p class="mt-5 border-t border-brand-100 pt-4 text-xs italic text-brand-400">Biodata lengkap belum tersedia.</p>`;
 
     openModal(
       p.nama,
-      `<div class="text-center">${foto}</div>
-       <div class="mt-5 grid gap-2 sm:grid-cols-2">${rincian}</div>
+      `<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 p-5 text-white">
+         <div class="pattern-dots absolute inset-0 opacity-40"></div>
+         <div class="relative flex flex-col items-center gap-4 sm:flex-row sm:text-left text-center">
+           ${foto}
+           <div>
+             <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-300">
+               <i class="fa-solid fa-award"></i> ${esc(p.peran || "Pengajar")}
+             </span>
+             <h4 class="mt-2 font-display text-2xl font-bold">${esc(p.nama)}</h4>
+             <p class="mt-1 text-sm text-brand-200">${esc(p.bidang || "Pendampingan Santri")}</p>
+           </div>
+         </div>
+       </div>
+       <div class="mt-5 grid gap-2.5 sm:grid-cols-2">${rincian}</div>
        ${bio}`,
       true
     );
@@ -379,14 +423,24 @@
       .join("");
   }
 
+  function driveDownloadUrl(url) {
+    const s = String(url || "").trim();
+    if (!s) return "";
+    const m = s.match(/https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
+    return s;
+  }
+
   function renderMateri() {
     const wrap = $("#grid-materi");
     if (!wrap) return;
     wrap.innerHTML = (DATA.materi || [])
       .map((m) => {
-        const ada = !!m.file;
+        const url = driveDownloadUrl(m.file);
+        const ada = !!url;
+        const eksternal = /^https?:\/\//i.test(url);
         const aksi = ada
-          ? `<a href="${esc(m.file)}" download class="btn-gold !px-4 !py-2 text-xs"><i class="fa-solid fa-download"></i> Unduh</a>`
+          ? `<a href="${esc(url)}" ${eksternal ? 'target="_blank" rel="noopener"' : "download"} class="btn-gold !px-4 !py-2 text-xs"><i class="fa-solid fa-download"></i> Unduh</a>`
           : `<span class="inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-400"><i class="fa-regular fa-clock"></i> Segera</span>`;
         return `<article class="card flex items-start gap-4 p-5 transition hover:shadow-soft">
           <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
@@ -548,34 +602,58 @@
         </form>`
       : "";
 
+    const kartuEmail = SITE.email
+      ? `<button type="button" data-admin-email class="flex w-full items-center justify-between gap-3 rounded-xl border border-brand-200 bg-white p-4 text-left transition hover:border-gold-500 hover:bg-gold-50 focus:border-gold-500 focus:outline-none">
+          <span>
+            <span class="block font-semibold text-brand-900">Email Resmi</span>
+            <span class="mt-0.5 block text-xs text-brand-500">${esc(SITE.email)}</span>
+          </span>
+          <span class="shrink-0 rounded-lg bg-gold-500 px-3 py-2 text-xs font-semibold text-brand-950"><i class="fa-solid fa-envelope mr-1"></i>Email</span>
+        </button>`
+      : "";
+
     const isi = `${
       butuhForm
-        ? `<p class="mb-4 text-sm leading-relaxed text-brand-600">Isi data berikut, lalu pilih admin. Pesan langsung terbuka di WhatsApp.</p>`
-        : `<p class="mb-4 text-sm leading-relaxed text-brand-600">Pilih admin penerima pesan pendaftaran Anda.</p>`
-    }${formTanya}<div class="mt-4 space-y-2">${kartu}</div>`;
+        ? `<p class="mb-4 text-sm leading-relaxed text-brand-600">Isi data berikut, lalu pilih admin atau email resmi. Pesan langsung terbuka di WhatsApp atau aplikasi email.</p>`
+        : `<p class="mb-4 text-sm leading-relaxed text-brand-600">Pilih admin atau email resmi penerima pesan pendaftaran Anda.</p>`
+    }${formTanya}<div class="mt-4 space-y-2">${kartu}${kartuEmail}</div>`;
 
     openModal(pesan ? "Kirim pesan ke admin" : "Hubungi admin", isi, true);
 
+    function ambilIsiPesan() {
+      let isiPesan = pesan;
+      if (butuhForm) {
+        const form = $("#form-tanya-admin");
+        if (form && !form.reportValidity()) return null;
+        const nilai = (id) => ($(id)?.value || "").trim();
+        isiPesan = [
+          "*PESAN DARI WEBSITE BAITUL QUR'AN AL-HIDAYAH*",
+          "",
+          `Nama    : ${nilai("#ta-nama")}`,
+          `Tempat  : ${nilai("#ta-tempat")}`,
+          `Catatan : ${nilai("#ta-catatan")}`,
+          "",
+          "Mohon balasannya. Terima kasih.",
+        ].join("\n");
+      }
+      return isiPesan;
+    }
+
     $$("#modal-body [data-admin-pilih]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        let isiPesan = pesan;
-        if (butuhForm) {
-          const form = $("#form-tanya-admin");
-          if (form && !form.reportValidity()) return;
-          const nilai = (id) => ($(id)?.value || "").trim();
-          isiPesan = [
-            "*PESAN DARI WEBSITE BAITUL QUR'AN AL-HIDAYAH*",
-            "",
-            `Nama    : ${nilai("#ta-nama")}`,
-            `Tempat  : ${nilai("#ta-tempat")}`,
-            `Catatan : ${nilai("#ta-catatan")}`,
-            "",
-            "Mohon balasannya. Terima kasih.",
-          ].join("\n");
-        }
+        const isiPesan = ambilIsiPesan();
+        if (isiPesan == null) return;
         closeModal();
         window.open(waLink(isiPesan, btn.dataset.adminPilih), "_blank", "noopener");
       });
+    });
+
+    $("#modal-body [data-admin-email]")?.addEventListener("click", () => {
+      const isiPesan = ambilIsiPesan();
+      if (isiPesan == null) return;
+      const subjek = pesan ? "Pendaftaran Santri Baru - Baitul Qur'an Al-Hidayah" : "Pesan dari Website Baitul Qur'an Al-Hidayah";
+      closeModal();
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subjek)}&body=${encodeURIComponent(isiPesan)}`;
     });
   }
 
@@ -1174,6 +1252,152 @@
   }
 
   /* --------------------------------------------------------------------
+     Siaran langsung Twitch — tautan diambil dari tab "Live" sheets.
+  -------------------------------------------------------------------- */
+  let twitchMemuat = false;
+
+  function twitchKosong(judul, keterangan) {
+    const box = $("#twitch-penonton");
+    if (!box) return;
+    box.innerHTML = `
+      <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-2xl text-gold-300"><i class="fa-brands fa-twitch"></i></span>
+        <p class="font-display text-lg font-semibold text-white">${esc(judul)}</p>
+        <p class="max-w-sm text-sm leading-relaxed text-brand-200">${esc(keterangan)}</p>
+      </div>`;
+  }
+
+  async function muatLiveTwitch(paksa) {
+    const box = $("#twitch-penonton");
+    if (!box || twitchMemuat) return;
+    twitchMemuat = true;
+
+    const badge = $("#twitch-badge");
+    const buka = $("#twitch-buka");
+    const info = $("#twitch-info");
+    badge?.classList.add("hidden");
+    buka?.classList.add("hidden");
+    info?.classList.add("hidden");
+    box.innerHTML = `
+      <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-gold-400"></i>
+        <p class="text-sm text-brand-200">Memuat jadwal siaran Twitch…</p>
+      </div>`;
+
+    try {
+      if (!window.SUMBER || !window.SUMBER.aktif()) {
+        twitchKosong("Belum ada siaran Twitch", "Tautan siaran akan tersedia menjelang kegiatan.");
+        return;
+      }
+
+      const hasil = await window.SUMBER.liveTwitch(paksa !== false);
+      if (!hasil) {
+        twitchKosong(
+          "Belum ada siaran Twitch",
+          "Tautan siaran Twitch akan tersedia menjelang kegiatan. Tekan Perbarui setelah admin memasang tautan."
+        );
+        return;
+      }
+
+      const frame = document.createElement("iframe");
+      frame.src = hasil.embed;
+      frame.title = hasil.judul || "Siaran langsung Twitch";
+      frame.className = "absolute inset-0 h-full w-full";
+      frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      box.replaceChildren(frame);
+
+      if (buka) {
+        buka.href = hasil.link;
+        buka.classList.remove("hidden");
+      }
+      badge?.classList.remove("hidden");
+
+      const judul = $("#twitch-judul");
+      const keterangan = $("#twitch-keterangan");
+      if (judul && keterangan && info) {
+        judul.textContent = hasil.judul;
+        keterangan.textContent = hasil.keterangan;
+        info.classList.remove("hidden");
+      }
+    } catch (err) {
+      console.warn("[live-twitch] Tab Live tidak terbaca:", err.message);
+      twitchKosong(
+        "Belum ada siaran Twitch",
+        "Tautan siaran belum tersedia. Tekan Perbarui bila admin sudah memasang tautan."
+      );
+    } finally {
+      twitchMemuat = false;
+    }
+  }
+
+  function initLiveTabs() {
+    const tabVdo = $("#tab-live-vdo");
+    const tabTwitch = $("#tab-live-twitch");
+    const panelVdo = $("#live-vdo");
+    const panelTwitch = $("#live-twitch");
+    const refreshTwitch = $("#twitch-refresh");
+    if (!tabVdo || !tabTwitch || !panelVdo || !panelTwitch) return;
+
+    const aktifClass = "rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-brand-950 transition";
+    const pasifClass = "rounded-full border border-white/20 bg-white/5 px-5 py-2 text-sm font-semibold text-brand-100 transition hover:bg-white/10";
+
+    function pilih(platform) {
+      const isTwitch = platform === "twitch";
+      tabVdo.setAttribute("aria-selected", String(!isTwitch));
+      tabTwitch.setAttribute("aria-selected", String(isTwitch));
+      tabVdo.className = isTwitch ? pasifClass : aktifClass;
+      tabTwitch.className = isTwitch ? aktifClass : pasifClass;
+      panelVdo.classList.toggle("hidden", isTwitch);
+      panelTwitch.classList.toggle("hidden", !isTwitch);
+      if (isTwitch) muatLiveTwitch(true);
+      else muatLive(true);
+    }
+
+    tabVdo.addEventListener("click", () => pilih("vdo"));
+    tabTwitch.addEventListener("click", () => pilih("twitch"));
+    refreshTwitch?.addEventListener("click", () => muatLiveTwitch(true));
+  }
+
+  function initHeroSlider() {
+    const slides = $$("#hero-slider [data-hero-slide]");
+    const dots = $$("#hero-slider [data-hero-dot]");
+    if (slides.length < 2) return;
+
+    let idx = 0;
+    let timer = null;
+
+    function tampil(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach((s, j) => {
+        s.classList.toggle("opacity-100", j === idx);
+        s.classList.toggle("opacity-0", j !== idx);
+      });
+      dots.forEach((d, j) => {
+        d.classList.toggle("w-6", j === idx);
+        d.classList.toggle("bg-gold-400", j === idx);
+        d.classList.toggle("w-2", j !== idx);
+        d.classList.toggle("bg-white/40", j !== idx);
+      });
+    }
+
+    function mulai() {
+      clearInterval(timer);
+      timer = setInterval(() => tampil(idx + 1), 4500);
+    }
+
+    dots.forEach((d) => {
+      d.addEventListener("click", () => {
+        tampil(Number(d.dataset.heroDot) || 0);
+        mulai();
+      });
+    });
+
+    mulai();
+  }
+
+  /* --------------------------------------------------------------------
      Pemutar YouTube (click-to-play, privasi lebih aman)
   -------------------------------------------------------------------- */
   function initYoutubeEmbed() {
@@ -1259,6 +1483,8 @@
     bindTabelAbsensi();
     bindAutoRefresh();
     $("#vdo-refresh")?.addEventListener("click", () => muatLive(true));
+    initLiveTabs();
+    initHeroSlider();
 
     $("#tahun-footer").textContent = new Date().getFullYear();
     bindRouter();

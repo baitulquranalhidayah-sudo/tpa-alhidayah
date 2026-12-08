@@ -42,7 +42,7 @@ window.SITE = {
   ],
   // Grup WhatsApp wali santri. Kosongkan ("") jika grup tidak dipakai.
   grupWa: "https://chat.whatsapp.com/F35Y5YqGXYaDK8jWjGnrtt",
-  email: "", // kosongkan jika belum ada
+  email: "baitulquranalhidayah@gmail.com",
   jamLayanan: "Senin–Rabu · ba'da Maghrib s.d. Isya (WITA)",
 
   /* --- Media sosial ---------------------------------------------------- */
